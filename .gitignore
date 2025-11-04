@@ -1,0 +1,8 @@
+# Project ignore
+artifacts/
+data/
+*.pyc
+__pycache__/
+.cache/
+.venv/
+tensorboard/

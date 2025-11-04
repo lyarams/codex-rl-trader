@@ -1,0 +1,76 @@
+dataset:
+  path: data/btc_usd_1h.csv
+  parse_dates: true
+  price_column: close
+  train_ratio: 0.7
+  validation_ratio: 0.15
+
+environment:
+  initial_equity: 100000
+  commission: 0.0005
+  slippage: 0.0002
+  max_position_size: 1.0
+  reward:
+    min_periods: 30
+    window: 252
+    target_return: 0.0001
+    trade_penalty: 0.00005
+    clip_reward: 5.0
+
+seed: 73
+
+population:
+  - name: ppo_sortino_base
+    policy: MlpPolicy
+    timesteps: 500000
+    learning_rate: 0.0003
+    gamma: 0.985
+    gae_lambda: 0.92
+    clip_range: 0.2
+    n_steps: 2048
+    batch_size: 512
+    ent_coef: 0.0005
+    vf_coef: 0.5
+    max_grad_norm: 0.5
+    eval_freq: 10000
+    eval_rollouts: 2
+    n_eval_episodes: 1
+    deterministic_eval: true
+    seed: 101
+
+  - name: ppo_sortino_explore
+    policy: MlpPolicy
+    timesteps: 500000
+    learning_rate: 0.0001
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.25
+    n_steps: 4096
+    batch_size: 512
+    ent_coef: 0.002
+    vf_coef: 0.4
+    max_grad_norm: 0.7
+    eval_freq: 15000
+    eval_rollouts: 2
+    n_eval_episodes: 1
+    deterministic_eval: true
+    seed: 202
+
+  - name: recurrent_ppo_sortino
+    algo: RecurrentPPO
+    policy: MlpLstmPolicy
+    timesteps: 500000
+    learning_rate: 0.0002
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.25
+    n_steps: 1024
+    batch_size: 256
+    ent_coef: 0.001
+    vf_coef: 0.4
+    max_grad_norm: 0.7
+    eval_freq: 15000
+    eval_rollouts: 2
+    n_eval_episodes: 1
+    deterministic_eval: true
+    seed: 404

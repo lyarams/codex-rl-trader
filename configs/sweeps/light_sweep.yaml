@@ -1,0 +1,21 @@
+base_config: configs/population_light.yaml
+output_root: artifacts/sweeps
+trials:
+  - name: flat_low
+    overrides:
+      environment.reward.flat_penalty: 0.0002
+      environment.reward.position_reward: 0.0012
+  - name: drawdown_medium
+    overrides:
+      environment.reward.drawdown_penalty: 0.22
+      environment.reward.position_reward: 0.0009
+      environment.risk.max_drawdown_close: 0.3
+  - name: vol_high
+    overrides:
+      environment.reward.volatility_target: 0.075
+      environment.reward.volatility_scale: 0.35
+      environment.reward.volatility_position_scaler: 0.6
+  - name: trade_penalty_low
+    overrides:
+      environment.reward.trade_penalty: 0.00001
+      environment.reward.position_reward: 0.0015

@@ -1,0 +1,20 @@
+base_config: configs/population_long.yaml
+output_root: artifacts/sweeps
+trials:
+  - name: sortino_boost
+    overrides:
+      environment.reward.sortino_weight: 2.5
+      environment.reward.sortino_positive_bonus: 0.15
+      population.0.learning_rate: 0.00017
+  - name: position_boost
+    overrides:
+      environment.reward.position_reward: 0.0015
+      environment.reward.flat_penalty: 0.0003
+      environment.reward.trade_penalty: 0.000004
+  - name: risk_guard
+    overrides:
+      environment.risk.max_drawdown_close: 0.32
+      environment.risk.cooldown_steps: 18
+      environment.risk.exposure_penalty: 0.18
+      environment.reward.drawdown_penalty: 0.35
+      environment.reward.downside_penalty: 0.18
